@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live gratuita com o Coronel Mário Condes</title>
+<meta name="description" content="Live gratuita toda terça e quinta, às 20h, com o Coronel Mário Condes: como o servidor público sai das dívidas. Inscreva-se e receba o link no WhatsApp.">
+<meta name="theme-color" content="#041716">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live gratuita com o Coronel Mário Condes">
+<meta property="og:description" content="Toda terça e quinta, às 20h, ao vivo no YouTube e no Instagram. Inscreva-se e receba o link no WhatsApp.">
+<meta property="og:url" content="https://guleite.github.io/lives-mario-condes/">
+<meta property="og:image" content="https://guleite.github.io/lives-mario-condes/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://guleite.github.io/lives-mario-condes/">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="assets/img/logo-icone.svg" type="image/svg+xml">
+<!-- Google Tag Manager (mesmo contêiner da LP do livro). Eventos: ver LEIA-ME.md -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TNRQ2PSQ');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap">
+<link rel="preload" as="image" href="assets/img/coronel-recorte.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/lives.css">
+<style>
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--forest);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("assets/img/damasco.webp") center/520px auto repeat;opacity:.13;mix-blend-mode:luminosity}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;z-index:-1;background:linear-gradient(0deg,var(--ink),transparent)}
+.hero-photo{position:absolute;z-index:-1;right:-14vw;top:4px;width:min(72vw,430px);pointer-events:none}
+.hero-photo img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 86%);mask-image:linear-gradient(180deg,#000 52%,transparent 86%)}
+.hero-photo::before{content:"";position:absolute;left:-10%;right:-10%;top:-4%;aspect-ratio:1;background:radial-gradient(circle,rgba(242,195,91,.24) 0%,rgba(242,195,91,.06) 38%,transparent 64%);z-index:-1}
+.hero-grid{display:grid;gap:22px;padding-block:22px 48px}
+.hero-copy{display:grid;gap:16px;justify-items:start}
+.hero h1{font-size:clamp(40px,11.6vw,58px);line-height:.95;max-width:64%;text-shadow:0 2px 24px rgba(4,23,22,.6)}
+.hero .lead{font-size:16px;max-width:30em;text-shadow:0 1px 14px rgba(4,23,22,.9)}
+.hero .lead strong{white-space:nowrap}
+.hero-copy .ticket{margin-top:8px;width:100%}
+.series{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.series svg{width:16px;height:16px;color:var(--gold);flex:none}
+.hero .form-card{scroll-margin-top:84px}
+
+@media (min-width:600px){
+  .hero-photo{right:-4vw;width:min(56vw,440px)}
+  .hero h1{max-width:72%}
+}
+@media (min-width:960px){
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:40px;align-items:end;padding-block:44px 72px;min-height:min(820px,calc(100vh - 76px))}
+  .hero-copy{gap:22px;align-self:center}
+  .hero h1{font-size:clamp(58px,5.6vw,80px);max-width:none}
+  .hero .lead{font-size:18px}
+  .hero-photo{right:auto;left:56%;top:0;width:min(34vw,470px)}
+  .hero-photo img{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 92%);mask-image:linear-gradient(180deg,#000 60%,transparent 92%)}
+  .hero-side{padding-top:clamp(190px,18vw,270px)}
+  .hero .form-card{padding:26px 26px 22px;background:linear-gradient(180deg,rgba(10,51,46,.86),rgba(4,23,22,.96));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
+
+/* ---------- O que você vai aprender ---------- */
+.learn{background:var(--ink)}
+.learn-head{display:grid;gap:14px;max-width:720px;margin-bottom:34px}
+.when-line{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:15px}
+.when-line svg{width:17px;height:17px}
+.topics{list-style:none;margin:0;padding:0;display:grid;counter-reset:t}
+.topics li{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--moss)}
+.topics li:last-child{border-bottom:1px solid var(--moss)}
+.topics svg{width:34px;height:34px;padding:7px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold)}
+.topics h3{font-family:var(--body);text-transform:none;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:0}
+.topics p{color:var(--muted);font-size:15.5px;margin-top:4px}
+@media (min-width:860px){
+  .topics{grid-template-columns:1fr 1fr;column-gap:56px}
+  .topics li:nth-last-child(2){border-bottom:1px solid var(--moss)}
+}
+
+/* ---------- História ---------- */
+.story{background:var(--forest);overflow:hidden}
+.story-top{display:grid;gap:30px;margin-bottom:44px}
+.story-photo{margin:0;position:relative}
+.story-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:42% 20%;border-radius:6px}
+@media (min-width:900px){.story-photo img{aspect-ratio:4/3.4}}
+.story-photo figcaption{position:absolute;left:0;bottom:16px;background:var(--ink);border-left:3px solid var(--gold);padding:9px 14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px;line-height:1.2;color:var(--muted)}
+.story-photo figcaption b{display:block;color:var(--text);font-size:18px;letter-spacing:.03em}
+.story-copy{display:grid;gap:18px;align-content:center}
+.quote{margin:40px 0 0;padding-left:20px;border-left:2px solid var(--gold);max-width:30ch}
+.quote p{font-family:var(--serif);font-style:italic;font-size:clamp(24px,6vw,34px);line-height:1.28}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
+@media (min-width:900px){
+  .story-top{grid-template-columns:.9fr 1.1fr;gap:64px;margin-bottom:64px}
+  .story-bottom{display:grid;grid-template-columns:1fr auto;align-items:end;gap:48px}
+  .story-bottom .cta-row{margin-top:0;align-items:flex-end}
+}
+
+/* ---------- Como funciona + formulário final ---------- */
+.final{background:var(--ink)}
+.final-grid{display:grid;gap:36px}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0}
+.facts li{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--moss)}
+.facts li:last-child{border-bottom:1px solid var(--moss)}
+.facts svg{width:26px;height:26px;color:var(--gold);margin-top:2px}
+.facts b{display:block;font-size:17px}
+.facts span{color:var(--muted);font-size:15px}
+.final .form-card{scroll-margin-top:84px}
+@media (max-width:959px){.top .btn{transition:opacity .25s}.dock-on .top .btn{opacity:0;pointer-events:none}}
+@media (min-width:960px){.final-grid{grid-template-columns:1fr 440px;gap:72px;align-items:center}.dock{display:none}.foot{padding-bottom:36px}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNRQ2PSQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#topo" aria-label="Método CONDES, início"><img class="logo" src="assets/img/logo-horizontal-negativo.svg" alt="Método CONDES" width="790" height="277"></a>
+    <a class="btn btn-gold" href="#inscricao" data-participar="topo">Quero participar</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO: tema, dia, horário, foto e formulário -->
+<section class="hero" aria-labelledby="h-tema">
+  <div class="hero-photo" aria-hidden="true">
+    <picture>
+      <source media="(max-width:599px)" srcset="assets/img/coronel-recorte-sm.webp">
+      <img src="assets/img/coronel-recorte.webp" alt="" width="888" height="1400" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="pill in"><i aria-hidden="true"></i>Live gratuita e ao vivo</p>
+      <h1 id="h-tema" class="in d1" data-l="tema">Como sair das dívidas <span class="gold">vivendo de contracheque</span></h1>
+      <p class="lead in d2"><span data-l="resumo">O caminho que o Coronel Mário Condes usou para zerar R$ 480 mil em dívidas, explicado ao vivo para quem é servidor público.</span><span data-com> Com o <strong>Coronel Mário Condes</strong>.</span></p>
+      <div class="in d3" data-ingresso style="width:100%"></div>
+      <p class="series in d3"><svg aria-hidden="true"><use href="#i-cal"/></svg>Lives toda terça e quinta, às 20h</p>
+    </div>
+    <div class="hero-side in d4">
+      <div class="form-card" id="inscricao">
+        <h2 class="form-title">Garanta sua vaga</h2>
+        <p class="form-sub">É gratuita. O link da live chega no seu WhatsApp.</p>
+        <div data-form="hero"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ VAI APRENDER -->
+<section class="band learn" id="aprender" aria-labelledby="h-aprender">
+  <div class="wrap">
+    <div class="learn-head">
+      <h2 id="h-aprender">O que você vai aprender <span class="gold">nesta live</span></h2>
+      <p class="when-line"><svg aria-hidden="true"><use href="#i-cal"/></svg><span data-l="quando"></span></p>
+    </div>
+    <ul class="topics" data-l-topicos></ul>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#inscricao" data-participar="aprender">Quero participar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <small>Gratuita, ao vivo no YouTube e no Instagram.</small>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA DE AUTORIDADE -->
+<section class="band story" id="historia" aria-labelledby="h-historia">
+  <div class="wrap">
+    <div class="story-top">
+      <figure class="story-photo">
+        <img src="assets/img/coronel-escritorio.webp" alt="Coronel Mário Condes no escritório" width="1000" height="666" loading="lazy">
+        <figcaption><b>Mário Lopes Condes</b>Coronel bombeiro reformado</figcaption>
+      </figure>
+      <div class="story-copy">
+        <h2 id="h-historia">Quem ensina já esteve <span class="gold">no vermelho</span></h2>
+        <p class="lead">Foram 30 anos no Corpo de Bombeiros do Distrito Federal, salário de coronel e estabilidade no cargo. Mesmo assim, em 2016 ele chegou a dever <strong>R$ 480 mil</strong>. Mudou a forma de lidar com o dinheiro e, três anos depois, não devia mais nada.</p>
+        <p class="lead">Em cada live, o Coronel mostra o caminho que fez, passo a passo, para quem vive de contracheque.</p>
+      </div>
+    </div>
+    <ol class="timeline" aria-label="A virada financeira do Coronel">
+      <li class="tl"><span class="dot" aria-hidden="true"></span><div><span class="yr">2016</span><b class="big"><small>R$</small>480 mil</b><p>em dívidas, <b>com salário de coronel</b> e estabilidade no cargo.</p></div></li>
+      <li class="tl"><span class="dot" aria-hidden="true"></span><div><span class="yr">2019</span><b class="big"><small>R$</small>0</b><p><b>Dívida zerada</b>, aplicando o que hoje é o Método CONDES.</p></div></li>
+      <li class="tl"><span class="dot" aria-hidden="true"></span><div><span class="yr">Hoje</span><b class="big">30 países</b><p>Mais de 30 países conhecidos, com <b>liberdade financeira</b> e a aposentadoria tranquila.</p></div></li>
+    </ol>
+    <div class="story-bottom">
+      <blockquote class="quote"><p>“Estabilidade no cargo não é estabilidade financeira.”</p><cite>Coronel Mário Condes</cite></blockquote>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#inscricao" data-participar="historia">Quero participar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <small data-l="quando"></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA + FORMULÁRIO FINAL -->
+<section class="band final" id="como-funciona" aria-labelledby="h-final">
+  <div class="wrap final-grid">
+    <div>
+      <h2 id="h-final">Toda terça e quinta, <span class="gold">às 20h, ao vivo</span></h2>
+      <ul class="facts">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Gratuita</b><span>Você não paga nada para assistir.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-yt"/></svg><div><b>No YouTube e no Instagram</b><span>Assista pelo celular ou pelo computador, onde preferir. Dá para mandar sua pergunta no chat.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-wa"/></svg><div><b>Lembrete no WhatsApp</b><span>O link chega antes de começar, para você não perder a live.</span></div></li>
+      </ul>
+    </div>
+    <div class="form-card" id="inscricao-final">
+      <h2 class="form-title">Quero participar da próxima live</h2>
+      <p class="form-sub" data-l="quando"></p>
+      <div data-form="final"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/img/logo-horizontal-negativo.svg" alt="Método CONDES" width="790" height="277" loading="lazy">
+    <nav aria-label="Redes sociais">
+      <a data-link="instagram" href="https://www.instagram.com/coronelmariocondes/" target="_blank" rel="noopener">Instagram @coronelmariocondes</a>
+      <a data-link="youtube" href="#" target="_blank" rel="noopener">YouTube Coronel Mario Condes</a>
+    </nav>
+    <p>Conteúdo de educação financeira. Não é recomendação de investimento. Os resultados do Coronel são a história dele e dependem da situação de cada pessoa.</p>
+    <p>© <span data-ano>2026</span> Método CONDES · Coronel Mário Lopes Condes</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="inner">
+    <p class="txt"><b>Live gratuita e ao vivo</b><span data-l="quando"></span></p>
+    <a class="btn btn-gold" href="#inscricao" data-participar="barra" tabindex="-1">Quero participar</a>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/lives.js"></script>
+<script>
+(function(){
+  var L = window.LIVES, C = L.config;
+  var v = L.proxima();
+  L.utm();
+  if (v){
+    L.preenche(v);
+    if (/Coronel/.test(v.resumo || '')) document.querySelector('[data-com]').hidden = true;
+    var slot = document.querySelector('[data-ingresso]');
+    slot.innerHTML = L.ingresso(v);
+    L.contagem(slot.querySelector('[data-count]'), v);
+    document.title = v.temaTexto + ' | Live gratuita com o Coronel Mário Condes';
+  }
+  document.querySelectorAll('[data-form]').forEach(function(el){ L.form(el, {pos: el.getAttribute('data-form'), live: v}); });
+  L.ligaParticipar(v, document.getElementById('inscricao'));
+  document.querySelectorAll('[data-link]').forEach(function(a){ var u = C.links[a.getAttribute('data-link')]; if (u) a.href = u; });
+  document.querySelectorAll('[data-ano]').forEach(function(s){ s.textContent = new Date().getFullYear(); });
+  L.track('view_inscricao_live', {live_data: v ? v.data : ''});
+
+  /* Barra fixa: aparece quando nenhum formulário está na tela */
+  var dock = document.getElementById('dock'), dockBtn = dock.querySelector('a');
+  var alvos = [document.getElementById('inscricao'), document.getElementById('inscricao-final')];
+  var visiveis = new Set();
+  function atualiza(){
+    var mostra = visiveis.size === 0 && scrollY > 200;
+    dock.classList.toggle('show', mostra);
+    document.body.classList.toggle('dock-on', mostra);
+    dock.setAttribute('aria-hidden', mostra ? 'false' : 'true');
+    dockBtn.tabIndex = mostra ? 0 : -1;
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
+      atualiza();
+    }, {threshold: .15});
+    alvos.forEach(function(a){ io.observe(a); });
+    addEventListener('scroll', atualiza, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inscrição confirmada | Live com o Coronel Mário Condes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#041716">
+<link rel="icon" href="../assets/img/logo-icone.svg" type="image/svg+xml">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TNRQ2PSQ');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/lives.css">
+<style>
+.ok{background:var(--forest);position:relative;overflow:hidden;isolation:isolate}
+.ok::before{content:"";position:absolute;inset:0;z-index:-1;background:url("../assets/img/damasco.webp") center/520px auto repeat;opacity:.1;mix-blend-mode:luminosity}
+.ok::after{content:"";position:absolute;inset:auto 0 0;height:50%;z-index:-1;background:linear-gradient(0deg,var(--ink),transparent)}
+.ok .wrap{max-width:1080px;display:grid;gap:28px;padding-block:34px 64px}
+.ok-head{display:grid;gap:14px;justify-items:start}
+.seal-ok{width:62px;height:62px;color:var(--gold)}
+.seal-ok circle{stroke-dasharray:170;stroke-dashoffset:0}
+.seal-ok path{stroke-dasharray:40;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .seal-ok circle{animation:draw 1s cubic-bezier(.6,0,.2,1) both}
+  .seal-ok path{animation:draw .5s .75s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:170}}
+}
+.ok h1{font-size:clamp(46px,13vw,84px);line-height:.92}
+.ok .lead{max-width:40ch}
+.ok .lead b{color:var(--text)}
+.ticket-wrap .ticket{max-width:560px}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:p}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--moss)}
+.step:last-child{border-bottom:1px solid var(--moss)}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold);font-family:var(--display);font-weight:700;font-size:22px}
+.step:first-child .n{background:var(--gold);color:var(--ink)}
+.step h2{font-size:26px;line-height:1.05}
+.step p{color:var(--muted);font-size:15.5px;margin-top:6px;max-width:46ch}
+.step .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.step .btn{--h:54px;font-size:18px;padding:0 20px}
+.step .btn-gold{width:100%}
+.step .btn-line{flex:1 1 190px;white-space:nowrap;font-size:17px;padding:0 16px}
+.step .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;font-weight:600}
+.step .links a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none}
+.step .links a:hover{color:var(--gold)}
+.step .links svg{width:17px;height:17px;color:var(--gold)}
+.pend{font-size:12.5px;color:#F08A78;margin-top:8px}
+@media (min-width:600px){.step .btn-gold{width:auto}}
+@media (min-width:940px){
+  .ok .wrap{grid-template-columns:1fr 1fr;column-gap:64px;align-items:start;padding-block:56px 88px}
+  .ok-head{grid-column:1}
+  .ticket-wrap{grid-column:1}
+  .steps{grid-column:2;grid-row:1 / span 2}
+}
+
+/* Oferta do e-book */
+.offer{background:var(--ink)}
+.offer-card{display:grid;gap:26px;border:1px solid rgba(242,195,91,.4);border-radius:8px;padding:28px 20px;background:linear-gradient(180deg,rgba(10,51,46,.7),rgba(4,23,22,.9));position:relative;overflow:hidden}
+.offer-card::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at 22% 40%,rgba(242,195,91,.13),transparent 70%);pointer-events:none}
+.offer-img{justify-self:center;width:min(150px,42vw);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));position:relative}
+.offer-body{display:grid;gap:16px;position:relative}
+.offer-body h2{font-size:clamp(34px,9vw,52px)}
+.offer-body .lead{font-size:16px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding-block:14px;border-block:1px solid var(--moss)}
+.price b{font-family:var(--display);font-size:46px;line-height:1;color:var(--gold)}
+.price span{color:var(--muted);font-size:15px}
+.price span strong{color:var(--text)}
+.notes{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.notes span{display:inline-flex;align-items:center;gap:6px}
+.notes svg{width:15px;height:15px;color:var(--gold)}
+@media (min-width:860px){.offer-card{grid-template-columns:300px 1fr;gap:56px;padding:48px 56px;align-items:center}.offer-img{width:260px}.foot{padding-bottom:36px}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNRQ2PSQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="Método CONDES, página da live"><img class="logo" src="../assets/img/logo-horizontal-negativo.svg" alt="Método CONDES" width="790" height="277"></a>
+  </div>
+</header>
+
+<main>
+<section class="ok" aria-labelledby="h-ok">
+  <div class="wrap">
+    <div class="ok-head">
+      <svg class="seal-ok" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="27" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m19 32 8 8 16-17" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 id="h-ok">Inscrição <span class="gold">confirmada</span></h1>
+      <p class="lead" id="ok-msg">Sua vaga na live está garantida. Faltam três passos rápidos para você não perder nada.</p>
+    </div>
+    <div class="ticket-wrap" data-ingresso></div>
+
+    <ol class="steps" aria-label="Próximos passos">
+      <li class="step">
+        <span class="n" aria-hidden="true">1</span>
+        <div>
+          <h2>Entre no grupo da live</h2>
+          <p>O link da sala e o lembrete chegam pelo WhatsApp, minutos antes de começar.</p>
+          <div class="acts">
+            <a class="btn btn-gold" id="btn-wa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Entrar no grupo</a>
+          </div>
+          <p class="pend" id="wa-pend" hidden>Link do grupo ainda não configurado (config.js, links.whatsappGrupo).</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">2</span>
+        <div>
+          <h2>Coloque na sua agenda</h2>
+          <p>O lembrete toca 30 minutos antes da live.</p>
+          <div class="acts">
+            <a class="btn btn-line" id="btn-gcal" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Google Agenda</a>
+            <a class="btn btn-line" id="btn-ics" href="#" download="live-coronel-mario-condes.ics"><svg aria-hidden="true"><use href="#i-cal"/></svg>iPhone ou Outlook</a>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">3</span>
+        <div>
+          <h2>Guarde o link da sala</h2>
+          <p>No dia, assista pela sala da live, com o chat ao lado, ou direto no YouTube ou no Instagram.</p>
+          <div class="acts">
+            <a class="btn btn-line" id="btn-sala" href="../sala/"><svg aria-hidden="true"><use href="#i-play"/></svg>Abrir a sala da live</a>
+          </div>
+          <div class="links">
+            <a data-link="youtube" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a>
+            <a data-link="instagram" href="https://www.instagram.com/coronelmariocondes/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@coronelmariocondes</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Oferta opcional do e-book -->
+<section class="band offer" aria-labelledby="h-offer">
+  <div class="wrap">
+    <div class="offer-card">
+      <img class="offer-img" src="../assets/img/livro-3d.webp" alt="E-book Servidor Público Rumo à Liberdade Financeira" width="560" height="863" loading="lazy">
+      <div class="offer-body">
+        <h2 id="h-offer">Quer começar <span class="gold">antes da live?</span></h2>
+        <p class="lead">O e-book <strong>Servidor Público Rumo à Liberdade Financeira</strong> traz o Método CONDES completo. Dá para ler hoje e chegar à live com o mapa das suas dívidas já montado.</p>
+        <div class="price"><b>12x de R$ 4,16</b><span>ou <strong>R$ 49,90</strong> à vista</span></div>
+        <a class="btn btn-gold" data-compra="livro" data-pos="obrigado_live" href="https://pay.hotmart.com/V108538792P?checkoutMode=10">Quero o e-book agora <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="notes">
+          <span><svg aria-hidden="true"><use href="#i-lock"/></svg>Compra finalizada na Hotmart</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg>Acesso imediato no celular</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg>7 dias de direito de arrependimento</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="../assets/img/logo-horizontal-negativo.svg" alt="Método CONDES" width="790" height="277" loading="lazy">
+    <p>Conteúdo de educação financeira. Não é recomendação de investimento.</p>
+    <p>© <span data-ano>2026</span> Método CONDES · Coronel Mário Lopes Condes</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/lives.js"></script>
+<script>
+(function(){
+  var L = window.LIVES, C = L.config;
+  var insc = L.inscricao();
+  var q = new URLSearchParams(location.search).get('live');
+  var v = L.proxima();
+  if (!q && insc && insc.data){ var u = new URL(location.href); u.searchParams.set('live', insc.data); history.replaceState(null, '', u); v = L.proxima(); }
+  var nome = insc && insc.nome ? insc.nome : '';
+
+  if (nome) document.getElementById('ok-msg').innerHTML = '<b>' + L.esc(nome) + '</b>, sua vaga na live está garantida. Faltam três passos rápidos para você não perder nada.';
+
+  if (v){
+    var slot = document.querySelector('[data-ingresso]');
+    slot.innerHTML = L.ingresso(v, {carimbo: true, nome: nome ? 'Ingresso de ' + nome : ''});
+    L.contagem(slot.querySelector('[data-count]'), v);
+    var gcal = document.getElementById('btn-gcal'), ics = document.getElementById('btn-ics');
+    gcal.href = L.googleAgenda(v);
+    ics.href = L.ics(v);
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent)) ics.removeAttribute('download');
+    gcal.addEventListener('click', function(){ L.track('adicionar_agenda', {tipo: 'google', live_data: v.data}); });
+    ics.addEventListener('click', function(){ L.track('adicionar_agenda', {tipo: 'ics', live_data: v.data}); });
+  }
+
+  var wa = document.getElementById('btn-wa');
+  if (C.links.whatsappGrupo){ wa.href = C.links.whatsappGrupo; }
+  else { wa.removeAttribute('target'); wa.addEventListener('click', function(e){ e.preventDefault(); }); document.getElementById('wa-pend').hidden = false; }
+  wa.addEventListener('click', function(){ L.track('clique_whatsapp_grupo', {live_data: v ? v.data : ''}); });
+  document.getElementById('btn-sala').addEventListener('click', function(){ L.track('clique_sala', {origem: 'obrigado'}); });
+  document.querySelectorAll('[data-link]').forEach(function(a){ var u = C.links[a.getAttribute('data-link')]; if (u) a.href = u; });
+  document.querySelectorAll('[data-ano]').forEach(function(s){ s.textContent = new Date().getFullYear(); });
+  L.ligaCompras();
+
+  /* Conversão: só uma vez por inscrição feita há pouco neste aparelho */
+  if (insc && insc.t && Date.now() - insc.t < 15 * 60e3){
+    var chave = 'mc_conf_' + insc.t;
+    try{ if (!sessionStorage.getItem(chave) && !localStorage.getItem(chave)){ localStorage.setItem(chave, '1'); L.track('inscricao_confirmada', {live_data: v ? v.data : ''}); } }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>

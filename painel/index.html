@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel da sala da live</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#041716">
+<link rel="icon" href="../assets/img/logo-icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/lives.css">
+<style>
+main{max-width:620px;margin:0 auto;padding:24px var(--gr) 60px var(--gl);display:grid;gap:22px}
+h1{font-size:40px}
+.box{border:1px solid var(--moss);border-radius:8px;padding:20px 18px;background:var(--forest);display:grid;gap:14px}
+.box h2{font-size:24px}
+.box p{color:var(--muted);font-size:14.5px}
+.now{display:grid;gap:6px;font-size:15px}
+.now b{color:var(--gold)}
+.now .on{color:#7FE0A0}
+.offers{display:grid;gap:10px}
+.offers .btn{width:100%;justify-content:space-between;text-align:left;--h:64px;font-size:19px}
+.offers .btn small{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;opacity:.8}
+.offers .btn.ativa{outline:3px solid #7FE0A0;outline-offset:2px}
+.msg{font-size:14px;min-height:20px}
+.msg.erro{color:#F08A78}
+.msg.ok{color:#7FE0A0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 180px}
+.cfg{color:#F08A78;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img class="logo" src="../assets/img/logo-horizontal-negativo.svg" alt="Método CONDES" width="790" height="277"><a class="btn btn-line" href="../sala/" target="_blank" rel="noopener" style="--h:42px;font-size:15px">Abrir a sala</a></div></header>
+<main>
+  <div>
+    <h1>Painel da sala</h1>
+    <p class="lead" style="font-size:15px">Use durante a live: cole o link da transmissão e libere a oferta quando o Coronel apresentar o produto. A sala de quem está assistindo muda em até 30 segundos.</p>
+  </div>
+  <p class="cfg" id="cfg" hidden>A planilhaUrl ainda não foi preenchida em assets/config.js. O painel só funciona depois disso.</p>
+
+  <section class="box" aria-labelledby="h-chave">
+    <h2 id="h-chave">Chave da equipe</h2>
+    <div class="field"><label for="chave">Chave do painel (a mesma do Apps Script)</label><input id="chave" type="password" autocomplete="off"></div>
+    <p>Fica guardada só neste aparelho.</p>
+  </section>
+
+  <section class="box" aria-labelledby="h-agora">
+    <h2 id="h-agora">O que a sala mostra agora</h2>
+    <div class="now" id="now">Consultando…</div>
+  </section>
+
+  <section class="box" aria-labelledby="h-video">
+    <h2 id="h-video">Vídeo da live</h2>
+    <div class="field"><label for="video">Link da transmissão no YouTube</label><input id="video" placeholder="https://www.youtube.com/live/..." inputmode="url" autocomplete="off"></div>
+    <div class="row"><button class="btn btn-gold" id="salvar-video" type="button">Usar este vídeo</button><button class="btn btn-line" id="limpar-video" type="button">Tirar o vídeo</button></div>
+  </section>
+
+  <section class="box" aria-labelledby="h-oferta">
+    <h2 id="h-oferta">Oferta</h2>
+    <p>Toque na oferta que o Coronel está apresentando. Ela aparece embaixo do vídeo e numa barra fixa na tela de quem assiste.</p>
+    <div class="offers" id="offers"></div>
+    <button class="btn btn-line" id="esconder" type="button">Esconder a oferta</button>
+  </section>
+
+  <p class="msg" id="msg" role="status"></p>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/lives.js"></script>
+<script>
+(function(){
+  var L = window.LIVES, C = L.config;
+  var chave = document.getElementById('chave'), msg = document.getElementById('msg'), now = document.getElementById('now');
+  var video = document.getElementById('video'), offers = document.getElementById('offers');
+  if (!C.planilhaUrl) document.getElementById('cfg').hidden = false;
+  try{ chave.value = localStorage.getItem('mc_painel') || ''; }catch(e){}
+  chave.addEventListener('change', function(){ try{ localStorage.setItem('mc_painel', chave.value); }catch(e){} });
+
+  Object.keys(C.ofertas || {}).forEach(function(k){
+    var of = C.ofertas[k];
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-gold'; b.dataset.oferta = k;
+    b.innerHTML = '<span>Mostrar oferta<br><small>' + L.esc(of.titulo) + ' · ' + L.esc(of.parcelas || of.preco) + '</small></span><svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+    b.addEventListener('click', function(){ envia({oferta: k}); });
+    offers.appendChild(b);
+  });
+
+  function aviso(t, tipo){ msg.textContent = t; msg.className = 'msg ' + (tipo || ''); }
+  function mostra(s){
+    var of = s.oferta && C.ofertas[s.oferta];
+    now.innerHTML = '<span>Oferta: ' + (of ? '<b class="on">liberada (' + L.esc(of.titulo) + ')</b>' : '<b>escondida</b>') + '</span>' +
+      '<span>Vídeo: ' + (s.video ? '<b class="on">' + L.esc(s.video) + '</b>' : '<b>nenhum (a sala usa a agenda)</b>') + '</span>' +
+      (s.atualizado ? '<span style="color:var(--muted);font-size:13px">Última mudança: ' + L.esc(s.atualizado) + '</span>' : '');
+    offers.querySelectorAll('button').forEach(function(b){ b.classList.toggle('ativa', b.dataset.oferta === s.oferta); });
+    if (s.video && document.activeElement !== video && !video.value) video.value = 'https://www.youtube.com/watch?v=' + s.video;
+  }
+  function consulta(){
+    if (!C.planilhaUrl) return;
+    fetch(C.planilhaUrl + '?acao=status&t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(mostra).catch(function(){ now.textContent = 'Não foi possível consultar. Confira a internet e a planilhaUrl.'; });
+  }
+  function envia(dados){
+    if (!C.planilhaUrl){ aviso('Preencha a planilhaUrl em assets/config.js.', 'erro'); return; }
+    if (!chave.value){ aviso('Digite a chave do painel.', 'erro'); chave.focus(); return; }
+    aviso('Enviando…');
+    dados.acao = 'controle'; dados.chave = chave.value;
+    fetch(C.planilhaUrl, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(dados)})
+      .then(function(r){ return r.json(); })
+      .then(function(s){
+        if (!s.ok){ aviso(s.erro === 'chave' ? 'Chave errada. Confira com a equipe.' : 'Não deu certo: ' + s.erro, 'erro'); return; }
+        try{ localStorage.setItem('mc_painel', chave.value); }catch(e){}
+        mostra(s); aviso('Pronto. A sala atualiza em até 30 segundos.', 'ok');
+      })
+      .catch(function(){ aviso('Falha de conexão. Tente de novo.', 'erro'); });
+  }
+  document.getElementById('esconder').addEventListener('click', function(){ envia({oferta: ''}); });
+  document.getElementById('salvar-video').addEventListener('click', function(){
+    var id = L.idVideo(video.value);
+    if (!id){ aviso('Esse link não parece ser de um vídeo do YouTube.', 'erro'); video.focus(); return; }
+    envia({video: id});
+  });
+  document.getElementById('limpar-video').addEventListener('click', function(){ video.value = ''; envia({video: ''}); });
+  consulta(); setInterval(consulta, 10000);
+})();
+</script>
+</body>
+</html>
