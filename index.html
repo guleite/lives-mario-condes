@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap">
 <link rel="preload" as="image" href="assets/img/coronel-recorte.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/lives.css">
+<link rel="stylesheet" href="assets/lives.css?v=2">
 <style>
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:hidden;background:var(--forest);isolation:isolate}
@@ -228,19 +228,21 @@
 </div>
 
 <script src="assets/config.js"></script>
-<script src="assets/lives.js"></script>
+<script src="assets/lives.js?v=2"></script>
 <script>
 (function(){
   var L = window.LIVES, C = L.config;
   var v = L.proxima();
   L.utm();
+  function aplica(live){
+    L.preenche(live);
+    document.querySelector('[data-com]').hidden = /Coronel/.test(live.resumo || '');
+    document.title = live.temaTexto + ' | Live gratuita com o Coronel Mário Condes';
+  }
   if (v){
-    L.preenche(v);
-    if (/Coronel/.test(v.resumo || '')) document.querySelector('[data-com]').hidden = true;
-    var slot = document.querySelector('[data-ingresso]');
-    slot.innerHTML = L.ingresso(v);
-    L.contagem(slot.querySelector('[data-count]'), v);
-    document.title = v.temaTexto + ' | Live gratuita com o Coronel Mário Condes';
+    aplica(v);
+    /* quando a live termina com a página aberta, tudo passa para a próxima data */
+    L.ingressoVivo(document.querySelector('[data-ingresso]'), v, {}, aplica);
   }
   document.querySelectorAll('[data-form]').forEach(function(el){ L.form(el, {pos: el.getAttribute('data-form'), live: v}); });
   L.ligaParticipar(v, document.getElementById('inscricao'));

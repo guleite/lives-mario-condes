@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/lives.css">
+<link rel="stylesheet" href="../assets/lives.css?v=2">
 <style>
 .ok{background:var(--forest);position:relative;overflow:hidden;isolation:isolate}
 .ok::before{content:"";position:absolute;inset:0;z-index:-1;background:url("../assets/img/damasco.webp") center/520px auto repeat;opacity:.1;mix-blend-mode:luminosity}
@@ -163,7 +163,7 @@
 </footer>
 
 <script src="../assets/config.js"></script>
-<script src="../assets/lives.js"></script>
+<script src="../assets/lives.js?v=2"></script>
 <script>
 (function(){
   var L = window.LIVES, C = L.config;
@@ -176,12 +176,11 @@
   if (nome) document.getElementById('ok-msg').innerHTML = '<b>' + L.esc(nome) + '</b>, sua vaga na live está garantida. Faltam três passos rápidos para você não perder nada.';
 
   if (v){
-    var slot = document.querySelector('[data-ingresso]');
-    slot.innerHTML = L.ingresso(v, {carimbo: true, nome: nome ? 'Ingresso de ' + nome : ''});
-    L.contagem(slot.querySelector('[data-count]'), v);
     var gcal = document.getElementById('btn-gcal'), ics = document.getElementById('btn-ics');
-    gcal.href = L.googleAgenda(v);
-    ics.href = L.ics(v);
+    var agenda = function(live){ v = live; gcal.href = L.googleAgenda(live); ics.href = L.ics(live); };
+    agenda(v);
+    /* se a live termina com a página aberta, ingresso e agenda passam para a próxima data */
+    L.ingressoVivo(document.querySelector('[data-ingresso]'), v, {carimbo: true, nome: nome ? 'Ingresso de ' + nome : ''}, agenda);
     if (/iPad|iPhone|iPod/.test(navigator.userAgent)) ics.removeAttribute('download');
     gcal.addEventListener('click', function(){ L.track('adicionar_agenda', {tipo: 'google', live_data: v.data}); });
     ics.addEventListener('click', function(){ L.track('adicionar_agenda', {tipo: 'ics', live_data: v.data}); });

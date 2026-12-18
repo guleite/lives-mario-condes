@@ -152,6 +152,22 @@
     return setInterval(tick, 1000);
   };
 
+  /* Ingresso com contagem que vira sozinho para a próxima live quando a atual termina,
+     mesmo com a página aberta. aoTrocar(novaLive) atualiza o resto da página. */
+  L.ingressoVivo = function(slot, v, o, aoTrocar){
+    var timer = null;
+    function mostra(live){
+      if (timer) clearInterval(timer);
+      slot.innerHTML = L.ingresso(live, o);
+      timer = L.contagem(slot.querySelector('[data-count]'), live, function(st){
+        if (st !== 'fim') return;
+        var prox = L.proxima();
+        if (prox && prox.data !== live.data){ mostra(prox); if (aoTrocar) aoTrocar(prox); }
+      });
+    }
+    mostra(v);
+  };
+
   /* ---------- Rastreamento (GTM / Pixel / GA4) ---------- */
   window.dataLayer = window.dataLayer || [];
   var META = {inscricao_live: 'Lead', inscricao_confirmada: 'CompleteRegistration'};
@@ -280,13 +296,14 @@
       btn.setAttribute('aria-busy', 'true'); btn.firstChild.nodeValue = 'Enviando';
       var d = wa.value.replace(/\D/g, ''); if (d.length > 11) d = d.slice(2);
       var u = L.utm(), pos = form.getAttribute('data-pos');
+      var live = L.proxima() || v; // conferida no envio: a página pode ter ficado aberta além do fim da live
       var dados = {
         tipo: 'inscricao',
         nome: form.nome.value.trim().replace(/\s+/g, ' '),
         whatsapp: '55' + d,
         email: form.email.value.trim().toLowerCase(),
-        live_data: v ? v.data : '',
-        live_tema: v ? v.temaTexto : '',
+        live_data: live ? live.data : '',
+        live_tema: live ? live.temaTexto : '',
         posicao: pos,
         pagina: location.href.split('#')[0],
         utm_source: u.utm_source || '', utm_medium: u.utm_medium || '', utm_campaign: u.utm_campaign || '',
@@ -295,7 +312,7 @@
       try{ localStorage.setItem('mc_live', JSON.stringify({nome: dados.nome.split(' ')[0], data: dados.live_data, t: Date.now()})); }catch(e){}
       L.track('inscricao_live', {form_position: pos, live_data: dados.live_data, live_tema: dados.live_tema});
       enviar(dados).then(function(){
-        location.href = L.url('obrigado/') + (v ? '?live=' + v.data : '');
+        location.href = L.url('obrigado/') + (live ? '?live=' + live.data : '');
       });
     });
   };
@@ -306,19 +323,24 @@
 
   /* ---------- Formulário em janela (botões "Quero participar" das seções) ---------- */
   var dlg = null;
+  function quando(v){
+    var p = dlg.querySelector('.mini-when'), f = v ? L.fmt(v) : null;
+    p.hidden = !f;
+    if (f) p.querySelector('span').textContent = f.semana + ', ' + f.curta + ', às ' + f.hora;
+  }
   L.janela = function(v){
-    if (dlg) return dlg;
+    if (dlg){ quando(v); return dlg; }
     dlg = document.createElement('dialog');
     dlg.className = 'sheet';
     dlg.setAttribute('aria-labelledby', 'sheet-t');
-    var f = v ? L.fmt(v) : null;
     dlg.innerHTML = '<div class="sheet-in"><div class="form-card">' +
       '<button class="sheet-close" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>' +
-      (f ? '<p class="mini-when"><svg aria-hidden="true" width="16" height="16"><use href="#i-cal"/></svg>' + esc(f.semana + ', ' + f.curta + ', às ' + f.hora) + '</p>' : '') +
+      '<p class="mini-when" hidden><svg aria-hidden="true" width="16" height="16"><use href="#i-cal"/></svg><span></span></p>' +
       '<h2 class="form-title" id="sheet-t">Garanta sua vaga na live</h2>' +
       '<p class="form-sub">É gratuita. O link chega no seu WhatsApp.</p>' +
       '<div data-form-janela></div></div></div>';
     document.body.appendChild(dlg);
+    quando(v);
     L.form(dlg.querySelector('[data-form-janela]'), {pos: 'janela', live: v});
     dlg.querySelector('.sheet-close').addEventListener('click', function(){ dlg.close(); });
     dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
@@ -393,7 +415,7 @@
   L.ligaParticipar = function(v, alternativa){
     document.querySelectorAll('[data-participar]').forEach(function(b){
       b.addEventListener('click', function(e){
-        if (typeof HTMLDialogElement === 'function'){ e.preventDefault(); L.abrir(v, b.getAttribute('data-participar'), alternativa); }
+        if (typeof HTMLDialogElement === 'function'){ e.preventDefault(); L.abrir(L.proxima() || v, b.getAttribute('data-participar'), alternativa); }
       });
     });
   };
