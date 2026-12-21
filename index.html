@@ -82,13 +82,8 @@
 .story-photo figcaption{position:absolute;left:0;bottom:16px;background:var(--ink);border-left:3px solid var(--gold);padding:9px 14px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px;line-height:1.2;color:var(--muted)}
 .story-photo figcaption b{display:block;color:var(--text);font-size:18px;letter-spacing:.03em}
 .story-copy{display:grid;gap:18px;align-content:center}
-.quote{margin:40px 0 0;padding-left:20px;border-left:2px solid var(--gold);max-width:30ch}
-.quote p{font-family:var(--serif);font-style:italic;font-size:clamp(24px,6vw,34px);line-height:1.28}
-.quote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
 @media (min-width:900px){
   .story-top{grid-template-columns:.9fr 1.1fr;gap:64px;margin-bottom:64px}
-  .story-bottom{display:grid;grid-template-columns:1fr auto;align-items:end;gap:48px}
-  .story-bottom .cta-row{margin-top:0;align-items:flex-end}
 }
 
 /* ---------- Como funciona + formulário final ---------- */
@@ -177,12 +172,9 @@
       <li class="tl"><span class="dot" aria-hidden="true"></span><div><span class="yr">2019</span><b class="big"><small>R$</small>0</b><p><b>Dívida zerada</b>, aplicando o que hoje é o Método CONDES.</p></div></li>
       <li class="tl"><span class="dot" aria-hidden="true"></span><div><span class="yr">Hoje</span><b class="big">30 países</b><p>Mais de 30 países conhecidos, com <b>liberdade financeira</b> e a aposentadoria tranquila.</p></div></li>
     </ol>
-    <div class="story-bottom">
-      <blockquote class="quote"><p>“Estabilidade no cargo não é estabilidade financeira.”</p><cite>Coronel Mário Condes</cite></blockquote>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="#inscricao" data-participar="historia">Quero participar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <small data-l="quando"></small>
-      </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#inscricao" data-participar="historia">Quero participar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <small data-l="quando"></small>
     </div>
   </div>
 </section>
