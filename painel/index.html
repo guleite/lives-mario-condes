@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/lives.css?v=2">
+<link rel="stylesheet" href="../assets/lives.css?v=3">
 <style>
 main{max-width:620px;margin:0 auto;padding:24px var(--gr) 60px var(--gl);display:grid;gap:22px}
 h1{font-size:40px}
@@ -29,7 +29,10 @@ h1{font-size:40px}
 .msg.ok{color:#7FE0A0}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row .btn{flex:1 1 180px}
-.cfg{color:#F08A78;font-size:14px}
+.cfg,.box .cfg{color:#F08A78;font-size:14px}
+.chat-mod{display:grid;gap:14px}
+.chat-mod[hidden]{display:none}
+.chat-mod .chat{height:460px}
 </style>
 </head>
 <body>
@@ -43,7 +46,7 @@ h1{font-size:40px}
 
   <section class="box" aria-labelledby="h-chave">
     <h2 id="h-chave">Chave da equipe</h2>
-    <div class="field"><label for="chave">Chave do painel (a mesma do Apps Script)</label><input id="chave" type="password" autocomplete="off"></div>
+    <div class="field"><label for="chave">Chave do painel (a mesma do Apps Script e do chat)</label><input id="chave" type="password" autocomplete="off"></div>
     <p>Fica guardada só neste aparelho.</p>
   </section>
 
@@ -66,10 +69,32 @@ h1{font-size:40px}
   </section>
 
   <p class="msg" id="msg" role="status"></p>
+
+  <section class="box" id="mod" aria-labelledby="h-chat">
+    <h2 id="h-chat">Chat da sala</h2>
+    <p class="chat-aviso cfg" hidden>O chat ainda não está ligado: falta preencher chatUrl em assets/config.js.</p>
+    <div class="chat-mod" hidden>
+      <p>É aqui que você acompanha, responde e tira do ar o que não deve ficar. <span id="mod-sala"></span></p>
+      <div class="chat">
+        <div class="chat-head"><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat ao vivo<span class="chat-rede" role="status"></span></div>
+        <div class="chat-corpo"><ol class="chat-lista" role="log" aria-label="Mensagens" tabindex="0"></ol>
+          <p class="chat-vazio" hidden>Ninguém comentou ainda.</p>
+          <button class="chat-novas" type="button" hidden>Ver mensagens novas</button></div>
+        <form class="chat-form" novalidate>
+          <div class="chat-linha"><label class="so-leitor" for="resp">Mensagem da equipe</label>
+            <input id="resp" name="texto" maxlength="280" autocomplete="off" enterkeyhint="send" placeholder="Responder como equipe">
+            <button class="btn btn-gold" type="submit" aria-label="Publicar mensagem"><svg aria-hidden="true"><use href="#i-send"/></svg></button></div>
+        </form>
+      </div>
+      <p class="msg" role="status"></p>
+      <button class="btn btn-line" type="button" data-pausar>Pausar o chat</button>
+    </div>
+  </section>
 </main>
 
 <script src="../assets/config.js"></script>
-<script src="../assets/lives.js?v=2"></script>
+<script src="../assets/lives.js?v=3"></script>
+<script src="../assets/chat.js?v=3"></script>
 <script>
 (function(){
   var L = window.LIVES, C = L.config;
@@ -123,6 +148,12 @@ h1{font-size:40px}
   });
   document.getElementById('limpar-video').addEventListener('click', function(){ video.value = ''; envia({video: ''}); });
   consulta(); setInterval(consulta, 10000);
+
+  /* ---------- Chat: a mesma sala que o público vê agora ---------- */
+  var teste = new URLSearchParams(location.search).get('sala') === 'teste';
+  var v = L.proxima(new Date(Date.now() - 3 * 3600e3));
+  document.getElementById('mod-sala').textContent = teste ? 'Esta é a sala de teste.' : v ? 'Esta é a sala da live de ' + L.fmt(v).curta + '.' : '';
+  L.chatPainel(document.getElementById('mod'), teste ? 'teste' : v ? v.data : '', function(){ return chave.value.trim(); });
 })();
 </script>
 </body>

@@ -73,6 +73,10 @@ window.LIVES_CONFIG = {
     videoPadrao: ''
   },
 
+  /* ---------- Chat da sala ----------
+     Endereço da pasta onde o chat.php está instalado (pasta chat-servidor). Vazio = sala sem chat. */
+  chatUrl: '',
+
   /* ---------- Integrações ----------
      planilhaUrl: URL do App da Web do Apps Script (termina em /exec). Recebe as inscrições,
      guarda na planilha e controla o botão de oferta da sala. Código em apps-script-lives.gs.
