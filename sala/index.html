@@ -64,11 +64,8 @@
 /* No celular, vídeo e chat cabem juntos na primeira tela, com o campo de digitar à vista */
 .chat{height:clamp(330px,calc(100svh - 56.25vw - 84px),560px);margin:12px 0 0}
 .tem-oferta .chat{height:clamp(300px,calc(100svh - 56.25vw - 158px),560px)}
-.chat iframe{width:100%;height:100%;border:0;background:#fff}
 .chat-empty{display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;color:var(--muted);font-size:14.5px}
 .chat-empty svg{width:34px;height:34px;color:var(--moss)}
-.chat-foot{padding:9px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--moss);background:var(--ink)}
-.chat-foot a{color:var(--gold);font-weight:700}
 @media (max-width:999px){
   /* antes da live o quadro vazio fica baixo e depois do tema */
   .chat:has(.chat-empty){height:auto;order:2;margin-bottom:22px}
@@ -178,11 +175,10 @@
           </div>
         </div>
       </div>
-      <!-- Sem chatUrl no config.js, este quadro mostra o chat do YouTube. Com chatUrl, o chat.js troca tudo pelo chat próprio. -->
+      <!-- Sem chatUrl no config.js, fica esta mensagem. Com chatUrl, o chat.js monta aqui o chat do site. -->
       <aside class="chat" id="chat" aria-label="Chat da live">
         <div class="chat-head"><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat ao vivo</div>
         <div class="chat-empty"><svg aria-hidden="true"><use href="#i-chat"/></svg><p>Ativação após implementação na hospedagem</p></div>
-        <p class="chat-foot">Para comentar, entre na sua conta do YouTube. No celular, comente pelo <a id="chat-app" href="#" target="_blank" rel="noopener">app do YouTube</a>.</p>
       </aside>
       <div class="meta">
         <h1 id="h-tema" data-l="tema">Live com o Coronel Mário Condes</h1>
@@ -365,31 +361,8 @@
     atual = id;
     player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1" title="Live do Coronel Mário Condes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     document.body.classList.add('tem-video');
-    montaChatYoutube();
     L.track('sala_video', {video_id: id});
   }
-  /* Chat do YouTube, enquanto o chat próprio não está ligado. Só existe na transmissão:
-     abre 1 h antes, durante e até 3 h depois, ou quando o vídeo veio do painel. */
-  var doPainel = false;
-  function janelaChat(){
-    if (doPainel) return true;
-    var agora = Date.now();
-    return !!v && agora > v.inicio.getTime() - 3600e3 && agora < v.fim.getTime() + 3 * 3600e3;
-  }
-  function montaChatYoutube(){
-    if (C.chatUrl) return;
-    var temId = atual && atual !== 'canal';
-    document.getElementById('chat-app').href = temId ? 'https://www.youtube.com/watch?v=' + atual : C.links.youtube;
-    if (!temId || !janelaChat()) return;
-    var src = 'https://www.youtube.com/live_chat?v=' + atual + '&embed_domain=' + location.hostname;
-    var f = chat.querySelector('iframe');
-    if (f){ if (f.src !== src) f.src = src; return; }
-    f = document.createElement('iframe');
-    f.title = 'Chat da live no YouTube';
-    f.src = src;
-    chat.querySelector('.chat-empty').replaceWith(f);
-  }
-  setInterval(montaChatYoutube, 30000);
   function semVideo(){
     if (C.youtube.canalId && !atual){
       atual = 'canal';
@@ -398,7 +371,6 @@
   }
   var inicial = L.idVideo(q.get('video')) || (v && L.idVideo(v.video)) || L.idVideo(C.youtube.videoPadrao);
   if (inicial) monta(inicial); else semVideo();
-  montaChatYoutube();
 
   /* ---------- Chat próprio: cada live tem a sua sala, com a data. ?sala=teste abre a sala de teste ---------- */
   L.chatSala(chat, q.get('sala') === 'teste' ? 'teste' : v ? v.data : '');
@@ -461,7 +433,7 @@
   function decide(){ if (!forcada) mostra(remota || automatica()); }
   setInterval(decide, 15000); decide();
   L.status(function(s){
-    if (!q.get('video') && s.video){ doPainel = true; monta(L.idVideo(s.video)); montaChatYoutube(); }
+    if (!q.get('video') && s.video)monta(L.idVideo(s.video));
     remota = s.oferta || '';
     decide();
   }, 25000);

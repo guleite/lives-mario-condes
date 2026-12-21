@@ -126,7 +126,7 @@
 
   /* ---------- Chat da sala ---------- */
   L.chatSala = function(el, sala){
-    if (!BASE || !sala) return; // sem servidor: a sala fica com o chat do YouTube
+    if (!BASE || !sala) return; // sem servidor: fica a mensagem que já está no quadro
     el.innerHTML =
       '<div class="chat-head"><svg aria-hidden="true"><use href="#i-chat"/></svg>Chat ao vivo<span class="chat-rede" role="status"></span></div>' +
       '<div class="chat-corpo"><ol class="chat-lista" role="log" aria-label="Mensagens" tabindex="0"></ol>' +
