@@ -74,7 +74,7 @@ window.LIVES_CONFIG = {
   },
 
   /* ---------- Chat da sala ----------
-     Endereço da pasta onde o chat.php está instalado (pasta chat-servidor). Vazio = sala sem chat. */
+     Endereço da pasta onde o chat.php está instalado (pasta chat-servidor). Vazio = a sala usa o chat do YouTube, que não permite comentar pelo navegador do celular. */
   chatUrl: '',
 
   /* ---------- Integrações ----------
